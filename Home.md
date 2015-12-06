@@ -147,7 +147,11 @@ quantify the performance of the system by calculating precision & recall.<br/>
 
 </p>
 <p>
-
+<h3> How to Run </h3>
+<p>Click on the below link for instructions on how to run the code <br/>
+<a href = "https://drive.google.com/file/d/0B0rX4PDkwPSCNllTbURManBFazRfNjVmUFRVUEZYS3NfOXNv/view?usp=sharing">Download Link</a>
+<br/>
+</p>
 <h3>Accomplished:</h3>
 Given one or more input poker hand/s, our product will define the label for each of the input hands (Ex: Royal Flush, Two-of-a-kind etc.) using the classifier models developed with the input training dataset. This method doesn't utilize the inbuilt rules, but in turn it uses the classifier model to predict the class based on the input dataset.<br/><br/>
 </p>
