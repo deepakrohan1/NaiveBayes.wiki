@@ -118,8 +118,11 @@ The total number of variables are 11<br/>
 </p>
 
 <p>
-    <strong>Platform:</strong>
-    Hadoop MapReduce
+    <strong>Platform:</strong><br/>
+    Hadoop MapReduce<br/>
+Java version "1.7.0_67"<br/>
+Jave(TM) SE Runtime Environment (build 1.7.0_67-b01)<br/>
+Hadoop 2.6.0-cdh5.4.2<br/>
 </p>
 
 <p>
