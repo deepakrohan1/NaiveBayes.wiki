@@ -1,6 +1,6 @@
 <html>
 <head>
-    <title>Prediction of Poker Hands using the Machine Learning algorithm.</title>
+   
 </head>
 
 <center><h1>Prediction of Poker Hands using the Machine Learning algorithm. <br/></h1>
