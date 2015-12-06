@@ -76,9 +76,9 @@ The total number of variables are 11<br/>
     9: Royal flush; {Ace, King, Queen, Jack, Ten} + flush<br/>
 </p>
 </p>
-<p><strong>Class Distribution: </strong><br/>
+<p><h3>Class Distribution: </h3>
 
-    <strong>Training set: </strong><br/><br/>
+    <strong>Training set: </strong><br/>
     0: Nothing in hand, 12493 instances <br/>
     1: One pair, 10599 instances<br/>
     2: Two pairs, 1206 instances<br/>
@@ -97,7 +97,7 @@ The total number of variables are 11<br/>
 
     Total of 25010 instances.<br/><br/>
 
-    <strong>Testing set:</strong><br/><br/>
+    <strong>Testing set:</strong><br/>
     0: Nothing in hand, 501209 instances<br/>
     1: One pair, 422498 instances<br/>
     2: Two pairs, 47622 instances<br/>
