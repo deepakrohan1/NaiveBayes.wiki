@@ -8,35 +8,17 @@
 </center>
 <br/>
 
-<h3> Introduction </h3>
+<h3>Introduction </h3>
 
 <p>
-    <strong>Context/ Motivation for the idea:</strong><br/>
-    Playing a game of Poker is exciting. Once you get to know the poker rules, you are good to go. Why
-    not predict the results of the game using machine learning algorithms. It possible to predict the game result
-    of a poker without knowing the rules. The Machine Learning concept
-    enables us to do the same. Machine learning involves the study and implementation of algorithms with the needed
-    data in-hand. Such algorithms build a model from example inputs (input dataset) in order to make data-driven
-    decisions
-    to solve a problem instead of following strict program instructions.
-    Again, a lot of machine learning algorithms are available. But, traditionally these algorithms are implemented based
-    on a sequential approach. Given a large dataset, it makes sense to parallelize the data and process it in a
-    distributed
-    environment. The Map-Reduce paradigm allows us to do it. Certain common machine learning algorithms fit the
-    Statistical
-    Query Model, allowing us to write them in <strong>summation forms</strong> which makes them possible to be implemented
-    using MapReduce
-    paradigm. Thus, coding a Machine Learning algorithm using Hadoop paves way to learn both the concepts in-depth.
+    <strong>Context/Motivation for the idea:</strong><br/>
+Playing a game of Poker is exciting. Once you get to know the poker rules, you are good to go. Why
+not predict the results of the game using machine learning algorithms. It possible to predict the game result of a poker without knowing the rules. The Machine Learning concept enables us to do the same. Machine learning involves the study and implementation of algorithms with the needed data in-hand. Such algorithms build a model from example inputs (input dataset) in order to make data-driven decisions to solve a problem instead of following strict program instructions. Again, a lot of machine learning algorithms are available. But, traditionally these algorithms are implemented based on a sequential approach. Given a large dataset, it makes sense to parallelize the data and process it in a distributed environment. The Map-Reduce paradigm allows us to do it. Certain common machine learning algorithms fit the  Statistical Query Model, allowing us to write them in <strong>summation forms</strong> which makes them possible to be implemented using MapReduce paradigm. Thus, coding a Machine Learning algorithm using Hadoop paves way to learn both the concepts in-depth.
 </p>
 
 <p><strong>What we did?</strong><br/>
     We used the Poker Hands dataset from UCI Machine Learning Repository in a distributed environment to
-    build a multi-class classifier using the Naive-Bayes classification algorithm and implement AdaBoost technique
-    (forming k such classifiers with each subsequent classifier learning from the mistakes of its previous one) to
-    improve its accuracy (the accuracy of Naive-Bayes is upto 70%). Then, each of the classifiers formed are used to
-    predict the outcome/label of other incoming poker hands and their predictions are voted with a score and the
-    prediction with a maximum score is considered to be the final prediction. The class which the maximum number of
-    classifiers predict is considered to be accurate.</p>
+    build a multi-class classifier using the Naive-Bayes classification algorithm and implement AdaBoost technique (forming k such classifiers with each subsequent classifier learning from the mistakes of its previous one) to improve its accuracy (the accuracy of Naive-Bayes is upto 70%). Then, each of the classifiers formed are used to predict the outcome/label of other incoming poker hands and their predictions are voted with a score and the prediction with a maximum score is considered to be the final prediction. The class which the maximum number of classifiers predict is considered to be accurate.</p>
 
 <h3>Data Details</h3>
 <strong>Dataset Used: </strong> <a href="http://archive.ics.uci.edu/ml/machine-learning-databases/poker/">
@@ -97,7 +79,6 @@ The total number of variables are 11<br/>
 <p><strong>Class Distribution: </strong><br/>
 
     <strong>Training set: </strong><br/><br/>
-
     0: Nothing in hand, 12493 instances <br/>
     1: One pair, 10599 instances<br/>
     2: Two pairs, 1206 instances<br/>
@@ -117,7 +98,6 @@ The total number of variables are 11<br/>
     Total of 25010 instances.<br/><br/>
 
     <strong>Testing set:</strong><br/><br/>
-
     0: Nothing in hand, 501209 instances<br/>
     1: One pair, 422498 instances<br/>
     2: Two pairs, 47622 instances<br/>
