@@ -137,7 +137,7 @@ to improve the accuracy we coupled <strong>Ada Boost</strong> technique.<br/>
 5: Then, the 25,010 records of training data (along with weights assigned to each) is sampled.<br/> 
 6: Weighted Reservoir Sampling with Replacement is used. A Priority Queue of 15,000 records is used as a reservoir. Each line in the dataset is
 put in the reservoir randomly (with replacement) with a, <br/><br/>
-<strong><center>key Ki = Ui^(1/Wi) where Ui is a random number between 0 and 1 and Wi is the weight of the tuple.</center></strong><br/>
+<strong><center><i>key Ki = Ui^(1/Wi) where Ui is a random number between 0 and 1 and Wi is the weight of the tuple.</i></center></strong><br/><br/>
 7: This is done until the reservoir is full.<br/>
 8: After the reservoir is full the remaining data is put in the reservoir by comparing the key for the current tuple with the smallest key of the priority queue.<br/>
 9: Finally the data in the reservoir is emitted out.<br/>
@@ -154,13 +154,13 @@ put in the reservoir randomly (with replacement) with a, <br/><br/>
 16: Based on these predictions, the error of the classifier is calculated and their weights are updated accordingly.<br/><br/>
                <strong>  <center><i> error(Mi) = Summation(j=1 to d) [Wj * err(Xj)] where Wj = Weight of the jth tuple and err(Xj) is 1 if Xj is misclassified otherwise 0.</i></center> </strong><br/><br/>
 17: If the calculated error is greater than 0.5, this classifier is discarded and the process repeats from sampling.<br/>
-18: If not, then the weight of the correctly classified tuples are multiplied by <br/>
+18: If not, then the weight of the correctly classified tuples are multiplied by <br/><br/>
 <strong><center> <i>error(Mi) / [1- error(Mi)] </i></center></strong><br/><br/>
 19: Finally, the weights of all the tuples in the training dataset are normalized by multiplying each with [sum of old weights/ sum of new weights].<br/>
 20: Then, this dataset, along with these new updated weights is sent to step 5 and the process goes on for the specified number of classifiers.<br/>
 21: Then, these classifier models developed is used on the 1,000,000 records of test data to perform final predictions.<br/>
 22: For each classifier built, a weight is assigned with the following:<br/><br/>
-<strong><center> <i>Wi = log { ( 1- error(Mi) ) / error(Mi) }</i></strong></center><br/>
+<strong><center> <i>Wi = log { ( 1- error(Mi) ) / error(Mi) }</i></strong></center><br/><br/>
 23: If Class C is the prediction from the ith Classifier, then add Wi to the weight for Class C.<br/>
 24: The Class with the largest weight is the Final prediction.<br/>
 25: Comparison is made with the Single Naive Bayes Classifier and the Boosted Naive Bayes Classifier and the performance of the system is quantified.<br/>
