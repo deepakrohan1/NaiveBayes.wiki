@@ -149,18 +149,18 @@ put in the reservoir randomly (with replacement) with a, <br/><br/>
 14: Naive Bayes Classification is performed on the same sampled dataset using the above predictor model.<br/>
 15: These formulas are used in the Naive Bayes Classification.<br/><br/><strong>
 <center><i>Priors: P(class) = [ n(rows belonging to the particular class) / n ] where n is the total number of rows.</i></center><br/>
-<center>Cond. Prob. : P(Card occuring in a class) = [ n(Card occuring in the particular class) + 1] / [Total no. of cards in the particular class + Total no. of cards in a stack ]</center><br/>
-<center>Post. Prob. : P(Class | X) = P(1st Card | Class) * P(2nd Card | Class) * P(3rd Card | Class) * P(4th Card | Class) * P(5th Card | Class) * P(Class) </center><br/></strong><br/>
+<center><i>Cond. Prob. : P(Card occuring in a class) = [ n(Card occuring in the particular class) + 1] / [Total no. of cards in the particular class + Total no. of cards in a stack ]</i></center><br/>
+<center><i>Post. Prob. : P(Class | X) = P(1st Card | Class) * P(2nd Card | Class) * P(3rd Card | Class) * P(4th Card | Class) * P(5th Card | Class) * P(Class) </i></center><br/></strong><br/>
 16: Based on these predictions, the error of the classifier is calculated and their weights are updated accordingly.<br/><br/>
-               <strong>  <center> error(Mi) = Summation(j=1 to d) [Wj * err(Xj)] where Wj = Weight of the jth tuple and err(Xj) is 1 if Xj is misclassified otherwise 0.</center> </strong><br/>
+               <strong>  <center><i> error(Mi) = Summation(j=1 to d) [Wj * err(Xj)] where Wj = Weight of the jth tuple and err(Xj) is 1 if Xj is misclassified otherwise 0.</i></center> </strong><br/><br/>
 17: If the calculated error is greater than 0.5, this classifier is discarded and the process repeats from sampling.<br/>
 18: If not, then the weight of the correctly classified tuples are multiplied by <br/>
-<strong><center> error(Mi) / [1- error(Mi)] </center></strong><br/>
+<strong><center> <i>error(Mi) / [1- error(Mi)] </i></center></strong><br/><br/>
 19: Finally, the weights of all the tuples in the training dataset are normalized by multiplying each with [sum of old weights/ sum of new weights].<br/>
 20: Then, this dataset, along with these new updated weights is sent to step 5 and the process goes on for the specified number of classifiers.<br/>
 21: Then, these classifier models developed is used on the 1,000,000 records of test data to perform final predictions.<br/>
 22: For each classifier built, a weight is assigned with the following:<br/><br/>
-<strong><center> Wi = log { ( 1- error(Mi) ) / error(Mi) }</strong></center><br/>
+<strong><center> <i>Wi = log { ( 1- error(Mi) ) / error(Mi) }</i></strong></center><br/>
 23: If Class C is the prediction from the ith Classifier, then add Wi to the weight for Class C.<br/>
 24: The Class with the largest weight is the Final prediction.<br/>
 25: Comparison is made with the Single Naive Bayes Classifier and the Boosted Naive Bayes Classifier and the performance of the system is quantified.<br/>
