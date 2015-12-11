@@ -147,10 +147,10 @@ put in the reservoir randomly (with replacement) with a, <br/><br/>
 12: Thus the Predictor model contains lines like <strong>n(S=1 && C=13|A=9) 3</strong> (13 spade card occuring in Class 9 thrice) etc..<br/>
 13: Laplacian Correction (Smoothing) is performed on the model (Complete Stack of cards in a pack is added to each class to avoid zero probabilities).<br/>
 14: Naive Bayes Classification is performed on the same sampled dataset using the above predictor model.<br/>
-15: These formulas are used in the Naive Bayes Classification.<br/><br/><strong>
+15: These formulas are used in the Naive Bayes Classification.<br/><br/><strong><i>
 <center>Priors: P(class) = [ n(rows belonging to the particular class) / n ] where n is the total number of rows.</center><br/>
 <center>Cond. Prob. : P(Card occuring in a class) = [ n(Card occuring in the particular class) + 1] / [Total no. of cards in the particular class + Total no. of cards in a stack ]</center><br/>
-<center>Post. Prob. : P(Class | X) = P(1st Card | Class) * P(2nd Card | Class) * P(3rd Card | Class) * P(4th Card | Class) * P(5th Card | Class) * P(Class) </center><br/></strong>
+<center>Post. Prob. : P(Class | X) = P(1st Card | Class) * P(2nd Card | Class) * P(3rd Card | Class) * P(4th Card | Class) * P(5th Card | Class) * P(Class) </center><br/></i></strong><br/>
 16: Based on these predictions, the error of the classifier is calculated and their weights are updated accordingly.<br/><br/>
                <strong>  <center> error(Mi) = Summation(j=1 to d) [Wj * err(Xj)] where Wj = Weight of the jth tuple and err(Xj) is 1 if Xj is misclassified otherwise 0.</center> </strong><br/>
 17: If the calculated error is greater than 0.5, this classifier is discarded and the process repeats from sampling.<br/>
