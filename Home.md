@@ -130,40 +130,81 @@ Hadoop 2.6.0-cdh5.4.2<br/>
 <h3>Tasks:</h3>
 1: As the Dataset is already identified, its attributes need to be understood to distinguish the data & class
 attributes to be used in the implementation. <br/>
-2: The <strong>Naive-Bayes</strong> multi-class classification algorithm is chosen, since the Naive-Bayes doesn't give high accuracy
+2: The <strong>Naive-Bayes</strong> multi-class classification algorithm is chosen, since the Naive-Bayes doesn't give high accuracy,
 to improve the accuracy we coupled <strong>Ada Boost</strong> technique.<br/>
 3: The chosen classification algorithm is to be represented in a <strong>summation form</strong>.<br/>
-4: Initial weights are assigned to each of the 25,010 records of training data.<br/>
-5: Then, the 25,010 records of training data (along with weights assigned to each) is sampled and distributed
-using the MapReduce paradigm.<br/>
-6: The Mappers (no. of Mappers is based on split) perform the given summation/computations on their corresponding
-data splits (partial training data) and send them to the reducer.<br/>
-7: The reducer combines these partial summations to obtain the final prediction model.<br/>
-8: This model is used on same dataset to perform predictions.<br/>
-9: Based on these predictions, the error of the classifier is calculated and their weights are updated accordingly.<br/>
-10: Then, the dataset, along with these new updated weights is sent to step 5 and the process goes on, until the error
-is reduced considerably.<br/>
-11: Then, these classifier models developed is used on the 1,000,000 records of test data to perform predictions and
-to
-quantify the performance of the system by calculating precision & recall.<br/>
-12: The prediction of the class of the hand can be used to determine the winner of a game
+4: Initial weights (1/25010) are assigned to each of the 25,010 records of training data.<br/>
+5: Then, the 25,010 records of training data (along with weights assigned to each) is sampled.<br/> 
+6: Weighted Reservoir Sampling with Replacement is used. A Priority Queue of 15,000 records is used as a reservoir. Each line in the dataset is
+put in the reservoir randomly (with replacement) with a, <br/><br/>
+<strong><center>key Ki = Ui^(1/Wi) where Ui is a random number between 0 and 1 and Wi is the weight of the tuple.</center></strong><br/>
+7: This is done until the reservoir is full.<br/>
+8: After the reservoir is full the remaining data is put in the reservoir by comparing the key for the current tuple with the smallest key of the priority queue.<br/>
+9: Finally the data in the reservoir is emitted out.<br/>
+10: This sampled dataset is used to derive the Naive Bayes Prediction model.<br/>
+11: Each pair of attributes (S,C) in the training tuple is combined together to represent a card and the frequency of this card occuring in the particular class is calculated, not considering position of a card, thus leading to the condition of <strong>Positional Independence</strong>
+<br/>
+12: Thus the Predictor model contains lines like <strong>n(S=1 && C=13|A=9) 3</strong> (13 spade card occuring in Class 9 thrice) etc..<br/>
+13: Laplacian Correction (Smoothing) is performed on the model (Complete Stack of cards in a pack is added to each class to avoid zero probabilities).<br/>
+14: Naive Bayes Classification is performed on the same sampled dataset using the above predictor model.<br/>
+15: These formulas are used in the Naive Bayes Classification.<br/><br/><strong>
+<center>Priors: P(class) = [ n(rows belonging to the particular class) / n ] where n is the total number of rows.</center><br/>
+<center>Cond. Prob. : P(Card occuring in a class) = [ n(Card occuring in the particular class) + 1] / [Total no. of cards in the particular class + Total no. of cards in a stack ]</center><br/>
+<center>Post. Prob. : P(Class | X) = P(1st Card | Class) * P(2nd Card | Class) * P(3rd Card | Class) * P(4th Card | Class) * P(5th Card | Class) * P(Class) </center><br/></strong>
+16: Based on these predictions, the error of the classifier is calculated and their weights are updated accordingly.<br/><br/>
+               <strong>  <center> error(Mi) = Summation(j=1 to d) [Wj * err(Xj)] where Wj = Weight of the jth tuple and err(Xj) is 1 if Xj is misclassified otherwise 0.</center> </strong><br/>
+17: If the calculated error is greater than 0.5, this classifier is discarded and the process repeats from sampling.<br/>
+18: If not, then the weight of the correctly classified tuples are multiplied by <br/>
+<strong><center> error(Mi) / [1- error(Mi)] </center></strong><br/>
+19: Finally, the weights of all the tuples in the training dataset are normalized by multiplying each with [sum of old weights/ sum of new weights].<br/>
+20: Then, this dataset, along with these new updated weights is sent to step 5 and the process goes on for the specified number of classifiers.<br/>
+21: Then, these classifier models developed is used on the 1,000,000 records of test data to perform final predictions.<br/>
+22: For each classifier built, a weight is assigned with the following:<br/><br/>
+<strong><center> Wi = log { ( 1- error(Mi) ) / error(Mi) }</strong></center><br/>
+23: If Class C is the prediction from the ith Classifier, then add Wi to the weight for Class C.<br/>
+24: The Class with the largest weight is the Final prediction.<br/>
+25: Comparison is made with the Single Naive Bayes Classifier and the Boosted Naive Bayes Classifier and the performance of the system is quantified.<br/>
+26: For a single classifier, it is found that out of <strong>1000000 </strong>records of test data, only <strong>496730 </strong>records are correctly classified with an accuracy percentage of <strong>49.67%</strong>.<br/>
+27: But when using the Boosted model of ten classifiers, it is found that that out of <strong>1000000 </strong>records of test data, <strong>593240 </strong>records are correctly classified with an accuracy percentage of <strong>59.32% </strong>.<br/>
+28: Thus, a <strong>10% of increase in accuracy </strong>is seen.<br/>
+
 
 </p>
 <p>
+<h3> Tasks Split:</h3>
+<p>
+Ram Prasad Narayanaswamy : Weight Setup Initialization, Sampling Algorithm, Normalization, Integration and testing.<br/>
+Deepak Rohan Sekar : Forming Predictor Models and Classification, Normalization, Web Page Report.<br/>
+Ganesh Ramamoorthy : Naive Bayes Classification, Testing using the Boosted Model, Web Page Report.<br/>
+</p>
+
+<p>
+<h3> Issues Faced and Lessons Learnt:</h3>
+<p>
+1: Not enough resources for "Weighted Reservoir Sampling with Replacement"; Had to merge "Weighted Reservoir Sampling" and "Reservoir Sampling with Replacement" and form an original algorithm.<br/>
+2: The Key formed for sampling ( Ui ^ {1/Wi} ) was found to be too large for Double object to handle and too computational expensive while trying to handle with Big Decimal object. Hence, the term {1/Wi} is multiplied with the total number of tuples (25010) and an usable key is formed.<br/>
+3: The Predictor models formed were all with the same file names (part-r-00000) and hence conflicts arose while trying to add in the distributed cache. So, MultipleOutputs was used as a output format for the prediction job to custom name the output predictor files such as predictor0-r-00000 etc..<br/>
+4: Testing time was too large.<br/>
+</p>
+
+
+<p>
 <h3> How to Run </h3>
 <p>Click on the below link for instructions on how to run the code <br/>
-<a href = "https://drive.google.com/file/d/0B0rX4PDkwPSCNllTbURManBFazRfNjVmUFRVUEZYS3NfOXNv/view?usp=sharing">Download Link</a>
+<a href = "https://drive.google.com/file/d/0B-SZxLh-_hplcUtNRUxqTXRraVE/view?usp=sharing">Download Link</a>
 <br/>
 </p>
 <h3>Accomplished:</h3>
-Given one or more input poker hand/s, our product will define the label for each of the input hands (Ex: Royal Flush, Two-of-a-kind etc.) using the classifier models developed with the input training dataset. This method doesn't utilize the inbuilt rules, but in turn it uses the classifier model to predict the class based on the input dataset.<br/><br/>
+Given one or more input poker hand/s, our product will define the label for each of the input hands (Ex: Royal Flush, Two-of-a-kind etc.) using the classifier models developed with the input training dataset. This method doesn't utilize the inbuilt rules, but in turn it uses the classifier model to predict the class based on the input dataset.<br/>
 </p>
 
-<strong>References:</strong><br/>
-1. Data Mining, Concepts and Techniques - Third Edition by Jiawei Han, Micheline Kamber, Jian Pei, pages 350-355 &
+<h3>References:</h3>
+1: Data Mining, Concepts and Techniques - Third Edition by Jiawei Han, Micheline Kamber, Jian Pei, pages 350-355 &
 380-382<br/>
-2. https://en.wikipedia.org/wiki/List_of_poker_hands
-
-
+2: https://en.wikipedia.org/wiki/List_of_poker_hands.<br/>
+3: Reservoir-based Random Sampling with Replacement form Data Stream by Byung-Hoon Park, George Ostrouchov, Nagiza F. Samatova and Al Geist.<br/>
+4: Weighted Random Sampling with a Reservoir by Pavlos S. Efraimidis, Paul G. Spirakis, Information Processing Letters 97 (2006), pages 181-185.<br/>
+5: Sampling with Incremental MapReduce by Marc Shafer, Johannes Schildgen, Stefan DeBloch. <br/>
+6: Scalable Simple Random Sampling and Stratified Sampling by Xiangrui Meng.<br/>
 </body>
 </html>
